@@ -84,6 +84,7 @@ export const projects: Project[] = [
     live: "https://gameonportal.ph/game/trashtrek",
     liveLabel: "Play on GameOn ↗",
     image: "/projects/trashtrek-poster.webp",
+    video: "/projects/trashtrek-teaser.mp4",
     featured: true,
   },
   {
