@@ -18,6 +18,11 @@ Motion uses GSAP + ScrollTrigger (`PageMotion` in `packages/ui/src/Motion.tsx`):
 add `reveal-up`, `reveal-left`, `reveal-right`, or `stagger-parent` / `stagger-item` to any element.
 Everything is visible by default, so reduced-motion visitors simply see the page.
 
+Seasonal modes (`packages/ui/src/Seasonal.tsx`) switch on by date: Halloween (Oct 15 – Nov 1),
+Christmas (Dec 1 – 26) and New Year (Dec 27 – Jan 6). Each adds particles, a hat on the photo, accent colors
+and a click-to-play tune generated in the browser (`tunes.ts`, public-domain melodies, no audio files).
+Preview one any time with `?season=halloween`, `?season=christmas`, `?season=newyear` or `?season=off`.
+
 ## Editing content
 
 - **Profile, skills, education:** `packages/content/src/profile.ts`.

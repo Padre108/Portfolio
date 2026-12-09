@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { Profile } from "@portfolio/content";
 import { cx } from "./hooks";
 import { EmailButton, ThemeToggle } from "./Actions";
+import { SeasonToggle } from "./Seasonal";
 
 export interface NavItem {
   id: string;
@@ -57,6 +58,7 @@ export function Nav({ profile, items }: { profile: Profile; items: NavItem[] }) 
           ))}
         </ul>
         <div className="nav-actions">
+          <SeasonToggle />
           <ThemeToggle />
           <EmailButton email={profile.links.email} className="btn btn-solid btn-sm nav-cta">
             Get in touch
