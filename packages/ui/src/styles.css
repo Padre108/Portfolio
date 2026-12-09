@@ -36,31 +36,31 @@
   --art-c2: #e0a14a;
   --art-c3: #4fae84;
   --art-c4: #d0654a;
-  color-scheme: light dark;
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #17161c;
-    --surface: #201f27;
-    --surface-2: #29272f;
-    --text: #f1eef6;
-    --muted: #a8a2b4;
-    --border: #33313b;
-    --ink: #f1eef6;
-    --on-ink: #17161c;
-    --accent: #b3a7ff;
-    --accent-2: #cbc2ff;
-    --lavender: #3b3459;
-    --mint: #24443a;
-    --peach: #4d3328;
-    --sky: #243a52;
-    --butter: #4a4224;
-    --dev: #e0a458;
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 30px -16px rgb(0 0 0 / 0.7);
-    --shadow-lg: 0 2px 6px rgb(0 0 0 / 0.3), 0 26px 50px -24px rgb(0 0 0 / 0.85);
-    --art-ink: #ece8f5;
-  }
+/* Dark theme: set on <html data-theme="dark"> by the toggle (first visit follows the system). */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #17161c;
+  --surface: #201f27;
+  --surface-2: #29272f;
+  --text: #f1eef6;
+  --muted: #a8a2b4;
+  --border: #33313b;
+  --ink: #f1eef6;
+  --on-ink: #17161c;
+  --accent: #b3a7ff;
+  --accent-2: #cbc2ff;
+  --lavender: #3b3459;
+  --mint: #24443a;
+  --peach: #4d3328;
+  --sky: #243a52;
+  --butter: #4a4224;
+  --dev: #e0a458;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 30px -16px rgb(0 0 0 / 0.7);
+  --shadow-lg: 0 2px 6px rgb(0 0 0 / 0.3), 0 26px 50px -24px rgb(0 0 0 / 0.85);
+  --art-ink: #ece8f5;
 }
 
 /* ========== Base ========== */
@@ -950,6 +950,162 @@ a {
     white-space: normal;
     word-break: break-all;
   }
+}
+
+/* ========== Copy email, toast, résumé viewer, theme toggle ========== */
+.copy-email {
+  cursor: pointer;
+}
+
+.copy-email svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.copy-email.is-copied {
+  background: #48b685;
+  border-color: #48b685;
+  color: #fff;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: calc(100vw - 32px);
+  padding: 12px 12px 12px 18px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+  font-size: 14px;
+  transform: translateX(-50%);
+  animation: toast-in 0.35s var(--ease);
+}
+
+.toast a {
+  color: var(--accent-2);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.toast-close,
+.pdf-close {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+  }
+}
+
+.pdf-dialog {
+  width: min(920px, calc(100vw - 48px));
+  height: calc(100vh - 64px);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.pdf-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: toast-in-dialog 0.35s var(--ease);
+}
+
+.pdf-dialog::backdrop {
+  background: rgb(23 22 28 / 0.55);
+  backdrop-filter: blur(4px);
+}
+
+html:has(.pdf-dialog[open]) {
+  overflow: hidden;
+}
+
+.pdf-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px 12px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.pdf-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pdf-frame {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: #525659;
+}
+
+@keyframes toast-in-dialog {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    transform 0.3s var(--ease),
+    border-color 0.2s var(--ease);
+}
+
+.theme-toggle:hover {
+  border-color: var(--text);
+  transform: rotate(-20deg);
+}
+
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* ========== Footer ========== */

@@ -45,13 +45,14 @@ export interface Profile {
 
 export const profile: Profile = {
   name: "John Patrick Gerona",
-  headline: "Software Engineering student",
+  headline: "Full-stack developer",
   bio:
-    "I build full-stack web apps and REST APIs, and I'm getting deep into local LLMs and knowledge retrieval. " +
-    "I like turning everyday local problems into software that people actually use.",
+    "I build web and mobile apps end to end with React, Next.js, React Native and TypeScript, backed by Node.js, Prisma and PostgreSQL. " +
+    "I like turning everyday local problems into software people actually use, and lately I've been adding AI to it, " +
+    "like the health chat in TODA MAX and LLMs that run on my own machine.",
   motto: "Serious about my work, easygoing with people.",
   photo: "/me.webp",
-  focus: ["full-stack web apps", "REST APIs", "local LLM tools", "knowledge retrieval"],
+  focus: ["full-stack web apps", "mobile apps", "REST APIs", "AI-powered features", "2D games"],
   links: {
     github: "https://github.com/Padre108",
     email: "nonoyjpgerona@gmail.com",
@@ -64,7 +65,7 @@ export const profile: Profile = {
     { category: "Backend & data", items: ["Node.js", "Express.js", "REST APIs", "Prisma", "PostgreSQL", "Supabase", "Neon", "Cloudflare R2"] },
     { category: "Testing", items: ["Vitest", "Jest", "Playwright", "Cypress", "Storybook"] },
     { category: "DevOps & tools", items: ["Git", "GitHub Actions", "Vercel", "Docker", "Postman", "Godot", "Agile / Scrum"] },
-    { category: "AI & infra", items: ["Ollama", "RAG", "Tailscale", "Self-hosting"] },
+    { category: "AI & self-hosting", items: ["AI chat integrations", "Ollama", "RAG", "Tailscale"] },
   ],
   experience: [
     {

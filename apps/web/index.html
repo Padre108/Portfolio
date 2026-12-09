@@ -3,18 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>John Patrick Gerona · Software Engineering student</title>
+    <title>John Patrick Gerona · Full-stack developer</title>
     <meta
       name="description"
-      content="Portfolio of John Patrick Gerona, a Software Engineering student building full-stack web apps, REST APIs and local-LLM tools."
+      content="Portfolio of John Patrick Gerona, a full-stack developer and Software Engineering student building web and mobile apps, REST APIs and AI features."
     />
-    <meta name="theme-color" content="#fbf8f4" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#17161c" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fbf8f4" />
+    <script>
+      // Pick the theme before first paint: saved choice, else the system setting.
+      (function () {
+        var t;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = t;
+        if (t === "dark") document.querySelector('meta[name="theme-color"]').setAttribute("content", "#17161c");
+      })();
+    </script>
     <meta property="og:type" content="website" />
     <meta property="og:title" content="John Patrick Gerona · Portfolio" />
     <meta
       property="og:description"
-      content="Software Engineering student building full-stack web apps, REST APIs and local-LLM tools."
+      content="Full-stack developer building web and mobile apps, REST APIs and AI features."
     />
     <meta name="twitter:card" content="summary" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

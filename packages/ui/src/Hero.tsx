@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import type { Profile, ProjectWithStats } from "@portfolio/content";
 import { RotatingText } from "./Motion";
 import { Shapes } from "./Decor";
+import { EmailButton, ResumeButton } from "./Actions";
 
 export function Hero({ profile, projects }: { profile: Profile; projects: ProjectWithStats[] }) {
   const { links } = profile;
@@ -21,7 +22,7 @@ export function Hero({ profile, projects }: { profile: Profile; projects: Projec
             <p className="hero-kicker">
               <span className="dot" aria-hidden="true" />
               {profile.headline}
-              {edu && <span className="muted"> at {edu.school}</span>}
+              {edu && <span className="muted"> · studying at {edu.school}</span>}
             </p>
           </div>
           <h1 className="hero-title hero-copy-item">
@@ -35,9 +36,7 @@ export function Hero({ profile, projects }: { profile: Profile; projects: Projec
             <a className="btn btn-solid" href="#projects">
               View work <span aria-hidden="true">↓</span>
             </a>
-            <a className="btn" href={`mailto:${links.email}`}>
-              Email me
-            </a>
+            <EmailButton email={links.email}>Email me</EmailButton>
             {links.linkedin && (
               <a className="btn" href={links.linkedin} target="_blank" rel="noreferrer">
                 LinkedIn ↗
@@ -47,9 +46,7 @@ export function Hero({ profile, projects }: { profile: Profile; projects: Projec
               GitHub ↗
             </a>
             {links.resume && (
-              <a className="btn" href={links.resume} download="Gerona-resume.pdf">
-                Résumé ↓
-              </a>
+              <ResumeButton href={links.resume}>Résumé ↗</ResumeButton>
             )}
           </div>
         </div>

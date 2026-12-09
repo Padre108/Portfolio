@@ -1,6 +1,7 @@
 import type { Profile } from "@portfolio/content";
 import { contactShapes, Shapes } from "./Decor";
 import { Reveal } from "./Motion";
+import { CopyEmail, EmailButton, ResumeButton } from "./Actions";
 
 /** Closing call to action, so a recruiter who scrolled to the end has an obvious next step. */
 export function Contact({ profile }: { profile: Profile }) {
@@ -16,9 +17,8 @@ export function Contact({ profile }: { profile: Profile }) {
             </h2>
             <p className="contact-text">Open to internships, projects and a good chat about software.</p>
             <div className="cta-row cta-row-center">
-              <a className="btn btn-solid" href={`mailto:${links.email}`}>
-                {links.email}
-              </a>
+              <CopyEmail email={links.email} className="btn btn-solid" />
+              <EmailButton email={links.email}>Email me ↗</EmailButton>
               {links.linkedin && (
                 <a className="btn" href={links.linkedin} target="_blank" rel="noreferrer">
                   LinkedIn ↗
@@ -28,9 +28,7 @@ export function Contact({ profile }: { profile: Profile }) {
                 GitHub ↗
               </a>
               {links.resume && (
-                <a className="btn" href={links.resume} download="Gerona-resume.pdf">
-                  Résumé ↓
-                </a>
+                <ResumeButton href={links.resume}>Résumé ↗</ResumeButton>
               )}
             </div>
           </div>
