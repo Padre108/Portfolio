@@ -1,5 +1,10 @@
 export { Section } from "./Section";
-export { Header } from "./Header";
+export { Nav, type NavItem } from "./Nav";
+export { Hero } from "./Hero";
 export { ProjectList, ProjectRow } from "./ProjectList";
+export { ProjectArt, projectTints } from "./ProjectArt";
 export { SkillList } from "./SkillList";
-export { Footer } from "./Footer";
+export { Education } from "./Education";
+export { Experience } from "./Experience";
+export { Contact, Footer } from "./Footer";
+export { PageMotion, Reveal, RotatingText } from "./Motion";

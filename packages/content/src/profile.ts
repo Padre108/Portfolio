@@ -5,6 +5,14 @@ export interface Education {
   note?: string;
 }
 
+export interface Experience {
+  org: string;
+  team?: string;
+  role: string;
+  period: string;
+  points?: string[];
+}
+
 export interface SkillGroup {
   category: string;
   items: string[];
@@ -15,6 +23,10 @@ export interface Profile {
   headline: string;
   bio: string;
   motto: string;
+  /** Portrait under apps/web/public, shown small and round in the hero. */
+  photo?: string;
+  /** Short phrases cycled in the hero: "I build ___". */
+  focus: string[];
   location?: string;
   links: {
     github: string;
@@ -25,6 +37,7 @@ export interface Profile {
     resume?: string;
   };
   skills: SkillGroup[];
+  experience: Experience[];
   education: Education[];
   /** Things still to verify before they go on the page (shown in dev only). */
   confirm?: string[];
@@ -37,24 +50,66 @@ export const profile: Profile = {
     "I build full-stack web apps and REST APIs, and I'm getting deep into local LLMs and knowledge retrieval. " +
     "I like turning everyday local problems into software that people actually use.",
   motto: "Serious about my work, easygoing with people.",
+  photo: "/me.webp",
+  focus: ["full-stack web apps", "REST APIs", "local LLM tools", "knowledge retrieval"],
   links: {
     github: "https://github.com/Padre108",
     email: "nonoyjpgerona@gmail.com",
+    linkedin: "https://www.linkedin.com/in/geronajohnpatrick/",
+    resume: "/resume.pdf",
   },
   skills: [
-    { category: "Languages", items: ["TypeScript", "JavaScript", "Python", "Java", "SQL"] },
-    { category: "Web", items: ["React", "Next.js", "Tailwind CSS", "HTML", "CSS"] },
-    { category: "Backend & data", items: ["Node.js", "Express", "REST APIs", "Prisma", "PostgreSQL", "Supabase"] },
-    { category: "Tools", items: ["Git", "GitHub", "Docker", "Postman", "Agile / Scrum"] },
-    { category: "AI & infra", items: ["Ollama", "RAG", "Qdrant", "Neo4j", "Tailscale", "Self-hosting"] },
+    { category: "Languages", items: ["TypeScript", "JavaScript", "Python", "Java", "Scala", "SQL"] },
+    { category: "Frontend & mobile", items: ["React", "Next.js", "React Native", "TanStack Start", "Tailwind CSS", "shadcn/ui", "GSAP"] },
+    { category: "Backend & data", items: ["Node.js", "Express.js", "REST APIs", "Prisma", "PostgreSQL", "Supabase", "Neon", "Cloudflare R2"] },
+    { category: "Testing", items: ["Vitest", "Jest", "Playwright", "Cypress", "Storybook"] },
+    { category: "DevOps & tools", items: ["Git", "GitHub Actions", "Vercel", "Docker", "Postman", "Godot", "Agile / Scrum"] },
+    { category: "AI & infra", items: ["Ollama", "RAG", "Tailscale", "Self-hosting"] },
+  ],
+  experience: [
+    {
+      org: "TODA MAX",
+      team: "LaunchBytes Studios",
+      role: "Full-stack developer",
+      period: "Jan – May 2026",
+      points: [
+        "End-to-end medication ordering across a React Native app and Node.js backend: checkout, delivery, stock checks, order history",
+        "REST APIs and Prisma/Supabase services for orders, patient workflows and registration codes",
+        "Built and tested AI health-chat integrations",
+      ],
+    },
+    {
+      org: "Cabansagan Realty and Appraisal Services",
+      team: "AGcube",
+      role: "Lead full-stack developer, Scrum Master",
+      period: "Feb – May 2025",
+      points: [
+        "Led a team of 4 developers with Agile Scrum",
+        "Designed the database architecture and CI/CD pipelines with GitHub Actions",
+      ],
+    },
+    {
+      org: "Code Green",
+      role: "Full-stack developer",
+      period: "Nov – Dec 2024",
+      points: [
+        "REST APIs for user registration, including approval and deletion",
+        "Connected the backend to a React frontend (React 18, Express.js, Neon, Vitest)",
+      ],
+    },
+    {
+      org: "ICAST",
+      role: "Frontend developer",
+      period: "Nov 2024",
+      points: ["Built dynamic frontend components and pages (Vite, React 18, shadcn/ui)"],
+    },
   ],
   education: [
     {
       degree: "BS Software Engineering",
       school: "Central Philippine University",
-      period: "2023 – 2027",
-      note: "Capstone direction: hybrid knowledge retrieval for local LLM assistants.",
+      period: "2023 – present",
     },
   ],
-  confirm: ["LinkedIn URL", "résumé PDF"],
+
 };

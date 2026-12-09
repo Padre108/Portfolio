@@ -1,1 +1,16 @@
-{}
+{
+  "wends05/cdg-website": {
+    "url": "https://github.com/wends05/cdg-website",
+    "description": "Official CDG 2025-2026 Website Project Repository",
+    "language": "TypeScript",
+    "stars": 0,
+    "pushedAt": "2026-02-22T19:20:46Z"
+  },
+  "dreyyiizz/TrashTrek": {
+    "url": "https://github.com/dreyyiizz/TrashTrek",
+    "description": "TrashTrek is a fast-paced endless runner and sorting game built with Godot 4.4. Take on the role of an eco-warrior running through a changing landscape, collecting trash, and ensuring it gets sorted into the correct bins to save the environment!",
+    "language": "GDScript",
+    "stars": 1,
+    "pushedAt": "2026-08-02T15:15:08Z"
+  }
+}
