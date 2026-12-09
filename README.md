@@ -14,14 +14,24 @@ pnpm build      # runs content#sync first, then builds apps/web/dist
 pnpm typecheck
 ```
 
+Motion uses GSAP + ScrollTrigger (`PageMotion` in `packages/ui/src/Motion.tsx`):
+add `reveal-up`, `reveal-left`, `reveal-right`, or `stagger-parent` / `stagger-item` to any element.
+Everything is visible by default, so reduced-motion visitors simply see the page.
+
 ## Editing content
 
 - **Profile, skills, education:** `packages/content/src/profile.ts`.
+- **Colors:** the pastel palette (`--lavender`, `--mint`, `--peach`, `--sky`, `--butter`) is at the top of
+  `packages/ui/src/styles.css`, with a dark-mode set below it.
 - **Projects:** `packages/content/src/projects.ts`. Set `repo: "owner/name"` to pull live GitHub
-  stats (language, stars, last update). Set `live` for a demo link, `year`, `role`, `stack`.
+  stats (language, stars, last update). Set `live` for a demo link, `year`, `role`, `stack`, and
+  `highlights` for a short "What I did" list.
   Remove items from `confirm` as you verify them; those notes only show in `pnpm dev`.
 - **Screenshots:** put `<slug>.webp` in `apps/web/public/projects/` and set
-  `image: "/projects/<slug>.webp"` on the project.
+  `image: "/projects/<slug>.webp"` on the project. Projects without one show an animated SVG
+  illustration from `packages/ui/src/ProjectArt.tsx`.
+- **Teaser video:** put a short, compressed `.mp4` (aim for under ~10 MB; GitHub rejects files over 100 MB)
+  in the same folder and set `video`. It plays muted, looping, only while on screen; `image` is its poster.
 - **Résumé / LinkedIn:** add `resume.pdf` to `apps/web/public/` and set `links.resume: "/resume.pdf"`;
   set `links.linkedin` to your profile URL.
 

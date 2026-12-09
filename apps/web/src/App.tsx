@@ -1,39 +1,54 @@
 import { getProjects, profile } from "@portfolio/content";
-import { Footer, Header, ProjectList, Section, SkillList } from "@portfolio/ui";
+import { Contact, Education, Experience, Footer, Hero, Nav, PageMotion, ProjectList, Section, SkillList, type NavItem } from "@portfolio/ui";
 
 // "To confirm" notes for unverified facts show only in `pnpm dev`, never in a production build.
 const showDevNotes = import.meta.env.DEV;
 
+const projects = getProjects();
+
+const navItems: NavItem[] = [
+  { id: "projects", label: "Projects" },
+  { id: "experience", label: "Experience" },
+  { id: "skills", label: "Skills" },
+  { id: "education", label: "Education" },
+  { id: "contact", label: "Contact" },
+];
+
 export function App() {
   return (
-    <main className="page">
-      <Header profile={profile} />
-      {showDevNotes && profile.confirm?.length ? (
-        <p className="dev-note">profile to confirm: {profile.confirm.join(", ")}</p>
-      ) : null}
+    <>
+      <a className="skip-link" href="#projects">
+        Skip to projects
+      </a>
+      <PageMotion />
+      <Nav profile={profile} items={navItems} />
+      <Hero profile={profile} projects={projects} />
 
-      <Section title="Projects">
-        <ProjectList projects={getProjects()} showDevNotes={showDevNotes} />
-      </Section>
+      <main>
+        {showDevNotes && profile.confirm?.length ? (
+          <p className="container dev-note">profile to confirm: {profile.confirm.join(", ")}</p>
+        ) : null}
 
-      <Section title="Skills">
-        <SkillList skills={profile.skills} />
-      </Section>
+        <Section id="projects" title="Projects">
+          <ProjectList projects={projects} showDevNotes={showDevNotes} />
+        </Section>
 
-      <Section title="Education">
-        {profile.education.map((e) => (
-          <div className="edu" key={e.degree}>
-            <div className="project-head">
-              <h3>{e.degree}</h3>
-              <span className="project-year">{e.period}</span>
-            </div>
-            <p className="school">{e.school}</p>
-            {e.note && <p className="note">{e.note}</p>}
-          </div>
-        ))}
-      </Section>
+        <Section id="experience" title="Experience">
+          <Experience entries={profile.experience} />
+        </Section>
+
+        <Section id="skills" title="Skills">
+          <SkillList skills={profile.skills} />
+        </Section>
+
+        <Section id="education" title="Education">
+          <Education entries={profile.education} />
+        </Section>
+
+        <Contact profile={profile} />
+      </main>
 
       <Footer profile={profile} />
-    </main>
+    </>
   );
 }
