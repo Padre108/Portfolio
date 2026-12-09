@@ -1,0 +1,44 @@
+# Portfolio Website
+
+Minimalist personal portfolio. pnpm + Turborepo monorepo.
+
+- `apps/web` – React + TypeScript + Vite site (the only deployable app)
+- `packages/ui` – shared React components and `styles.css` (`@portfolio/ui`)
+- `packages/content` – profile, projects and GitHub stats (`@portfolio/content`)
+- `packages/config` – shared tsconfig (`@portfolio/config`)
+
+```
+pnpm install
+pnpm dev        # http://localhost:5173, shows "to confirm" notes for unverified facts
+pnpm build      # runs content#sync first, then builds apps/web/dist
+pnpm typecheck
+```
+
+## Editing content
+
+- **Profile, skills, education:** `packages/content/src/profile.ts`.
+- **Projects:** `packages/content/src/projects.ts`. Set `repo: "owner/name"` to pull live GitHub
+  stats (language, stars, last update). Set `live` for a demo link, `year`, `role`, `stack`.
+  Remove items from `confirm` as you verify them; those notes only show in `pnpm dev`.
+- **Screenshots:** put `<slug>.webp` in `apps/web/public/projects/` and set
+  `image: "/projects/<slug>.webp"` on the project.
+- **Résumé / LinkedIn:** add `resume.pdf` to `apps/web/public/` and set `links.resume: "/resume.pdf"`;
+  set `links.linkedin` to your profile URL.
+
+## GitHub stats
+
+`pnpm --filter @portfolio/content sync` fetches each project's repo from the GitHub API and writes
+`packages/content/src/generated/github.json` (committed). Turbo runs it before every `build`. If the API
+fails (offline, rate limit) the previous snapshot is kept and the build still passes. Set `GITHUB_TOKEN`
+(read-only, public repos) to raise the rate limit.
+
+## Deploy (Vercel)
+
+1. Push this repo to GitHub.
+2. In Vercel: **Add New → Project**, import the repo, set **Root Directory** to `apps/web`.
+   Build/install commands come from `apps/web/vercel.json`.
+3. Environment variables:
+   - `ENABLE_EXPERIMENTAL_COREPACK=1` so Vercel uses the pnpm version in `package.json`'s `packageManager`.
+   - `GITHUB_TOKEN` (optional) for GitHub stats.
+4. Node.js version: 22.x (Project Settings → Build and Deployment).
+5. Optional: `npx turbo login && npx turbo link` to share the Turbo remote cache with Vercel.

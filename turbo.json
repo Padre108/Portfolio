@@ -1,0 +1,10 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "tasks": {
+    "sync": { "cache": false, "env": ["GITHUB_TOKEN"], "outputs": ["src/generated/**"] },
+    "build": { "dependsOn": ["^build", "^sync"], "outputs": ["dist/**"] },
+    "typecheck": { "dependsOn": ["^build", "^sync"] },
+    "lint": {},
+    "dev": { "cache": false, "persistent": true }
+  }
+}

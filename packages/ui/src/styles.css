@@ -1,0 +1,246 @@
+:root {
+  --bg: #fafaf9;
+  --text: #1c1c1a;
+  --muted: #6b6b66;
+  --border: #e4e4e0;
+  --accent: #2f5d50;
+  --dev: #a15c00;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121211;
+    --text: #ececea;
+    --muted: #9a9a94;
+    --border: #2a2a28;
+    --accent: #8fc4b0;
+    --dev: #e0a458;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s, color 0.15s;
+}
+
+a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 72px 16px 48px;
+}
+
+/* Header */
+.header {
+  margin-bottom: 64px;
+}
+
+.header h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.header .headline {
+  color: var(--muted);
+}
+
+.header .bio {
+  margin-top: 20px;
+  max-width: 56ch;
+}
+
+.header .motto {
+  margin-top: 12px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 24px;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+
+/* Section: label column on the left, content on the right */
+.section {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 24px;
+  padding: 32px 0;
+  border-top: 1px solid var(--border);
+}
+
+.section-label {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  padding-top: 4px;
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding-top: 48px;
+  }
+  .section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
+/* Projects */
+.projects {
+  display: grid;
+  gap: 32px;
+}
+
+.project-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.project h3 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.project-year,
+.meta {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.project-year {
+  flex-shrink: 0;
+}
+
+.project p {
+  margin-top: 4px;
+}
+
+.project-image {
+  display: block;
+  width: 100%;
+  margin: 12px 0 4px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  margin-top: 8px;
+}
+
+.status {
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0 6px;
+}
+
+.dev-note {
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--dev);
+}
+
+/* Skills / education */
+.skills {
+  display: grid;
+  gap: 10px;
+}
+
+.skills li {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 16px;
+}
+
+.skills .category {
+  color: var(--muted);
+}
+
+@media (max-width: 600px) {
+  .skills li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+
+.edu .school {
+  color: var(--muted);
+}
+
+.edu .note {
+  margin-top: 8px;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+}

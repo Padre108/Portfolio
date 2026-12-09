@@ -1,0 +1,9 @@
+node_modules
+dist
+.turbo
+.env
+.env.*
+*.log
+.DS_Store
+portfolio-screenshot.png
+.claude/skills/**/*.png
