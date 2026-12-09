@@ -1,5 +1,5 @@
 import { getProjects, profile } from "@portfolio/content";
-import { Contact, Education, Experience, Footer, Hero, Nav, PageMotion, ProjectList, Section, SkillList, type NavItem } from "@portfolio/ui";
+import { Contact, Education, Experience, Footer, Hero, Nav, PageMotion, ProjectList, Section, SeasonalEffects, SkillList, type NavItem } from "@portfolio/ui";
 
 // "To confirm" notes for unverified facts show only in `pnpm dev`, never in a production build.
 const showDevNotes = import.meta.env.DEV;
@@ -21,6 +21,7 @@ export function App() {
         Skip to projects
       </a>
       <PageMotion />
+      <SeasonalEffects />
       <Nav profile={profile} items={navItems} />
       <Hero profile={profile} projects={projects} />
 

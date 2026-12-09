@@ -3,6 +3,7 @@ import type { Profile, ProjectWithStats } from "@portfolio/content";
 import { RotatingText } from "./Motion";
 import { Shapes } from "./Decor";
 import { EmailButton, ResumeButton } from "./Actions";
+import { SeasonHat } from "./Seasonal";
 
 export function Hero({ profile, projects }: { profile: Profile; projects: ProjectWithStats[] }) {
   const { links } = profile;
@@ -17,6 +18,7 @@ export function Hero({ profile, projects }: { profile: Profile; projects: Projec
             {profile.photo && (
               <span className="avatar">
                 <img src={profile.photo} alt={`Portrait of ${profile.name}`} width={88} height={88} />
+                <SeasonHat />
               </span>
             )}
             <p className="hero-kicker">

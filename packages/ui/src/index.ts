@@ -7,5 +7,6 @@ export { SkillList } from "./SkillList";
 export { Education } from "./Education";
 export { Experience } from "./Experience";
 export { CopyEmail, EmailButton, ResumeButton, ThemeToggle } from "./Actions";
+export { SeasonalEffects, SeasonHat, SeasonToggle, seasonFor, type SeasonId } from "./Seasonal";
 export { Contact, Footer } from "./Footer";
 export { PageMotion, Reveal, RotatingText } from "./Motion";
